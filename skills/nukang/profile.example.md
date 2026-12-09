@@ -1,7 +1,7 @@
 # Nukang profile
 
-Copy this file to `profile.md` (same folder) and edit it. `profile.md` is yours:
-keep it out of any public repo, because it describes how you work.
+The installer copies this file to `~/.nukang/profile.md`, shared by every agent you use.
+Edit that copy. It is yours: keep it out of any public repo, because it describes how you work.
 
 ## Me
 

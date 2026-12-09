@@ -9,8 +9,14 @@ Nukang does not watch you all the time. It reads the traces that already exist (
 transcripts, memory, its own ledger), finds patterns that repeat, and proposes bots.
 **Nothing is installed or sent without the user's explicit OK.**
 
-Before anything else, read `profile.md` in this folder (fall back to `profile.example.md`
-if it does not exist, and tell the user to copy it). The profile sets the user's name,
+**Data home.** Everything personal lives in one folder shared by every agent:
+`$NUKANG_HOME`, default `~/.nukang/`. It holds `profile.md`, `ledger.md`, `reports/`, and
+`runs/`. This skill folder only holds the skill. Below, `profile.md`, `ledger.md`,
+`reports/`, and `runs/` always mean the files in the data home, whichever agent you run in.
+
+Before anything else, read `~/.nukang/profile.md`. If it does not exist, create the data
+home, copy `profile.example.md` from this folder to `~/.nukang/profile.md`, copy `ledger.md`
+there too, and ask the user to fill in the profile. The profile sets the user's name,
 language, autonomy limits, standing permissions, and the checks for `/nukang run`.
 Follow the profile's language for every reply and report.
 

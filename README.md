@@ -81,7 +81,10 @@ cd nukang
 
 The installer finds the agents on your machine and copies the skill into each one.
 To install for one agent only: `sh install.sh codex` or `.\install.ps1 antigravity`.
-Running it again updates the skill and keeps your `profile.md` and `ledger.md`.
+Your personal files live in one place, `~/.nukang/` (profile, ledger, reports), shared by
+every agent, so a bot proposed in Claude Code is also known in Codex and Antigravity.
+Running the installer again updates the skill and never touches `~/.nukang/`.
+Set `NUKANG_HOME` to use another folder.
 
 | Agent | Installed to | Reads history from |
 |---|---|---|
@@ -91,7 +94,7 @@ Running it again updates the skill and keeps your `profile.md` and `ledger.md`.
 
 Then:
 
-1. Open `profile.md` in that folder and set your name, language, and daily checks.
+1. Open `~/.nukang/profile.md` and set your name, language, and daily checks.
 2. Start your agent and type `/nukang`.
 
 ### Compatibility
@@ -108,7 +111,7 @@ folder. A pull request with a new history reader is very welcome.
 
 ## Configure
 
-Everything personal lives in `profile.md`, so the skill itself stays generic.
+Everything personal lives in `~/.nukang/profile.md`, so the skill itself stays generic.
 See [profile.example.md](skills/nukang/profile.example.md):
 
 - **Me**: name, language, role
@@ -129,7 +132,7 @@ Nukang works in three levels:
 - Your transcripts and memory never leave your machine. `digest.py` only reads local files.
 - Scheduled runs only read and report.
 - Every bot Nukang builds gets the same guardrails.
-- Keep `profile.md`, `ledger.md`, and `reports/` out of public repos.
+- Keep `~/.nukang/` out of public repos.
 
 ## Use cases
 

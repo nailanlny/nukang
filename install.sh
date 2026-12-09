@@ -1,10 +1,11 @@
 #!/usr/bin/env sh
 # Install Nukang for every agent found: Claude Code, Codex, Antigravity.
 # Usage: sh install.sh [claude] [codex] [antigravity]   (no argument = all detected)
-# Your profile.md and ledger.md are kept if they already exist.
+# Personal files live once in $NUKANG_HOME (default ~/.nukang) and are never overwritten.
 set -e
 src="$(cd "$(dirname "$0")" && pwd)/skills/nukang"
 codex_home="${CODEX_HOME:-$HOME/.codex}"
+data="${NUKANG_HOME:-$HOME/.nukang}"
 
 target() {
   case "$1" in
@@ -21,12 +22,14 @@ for a in $agents; do
   dst="$(target "$a")"
   if [ -z "$dst" ]; then echo "skip $a (not installed)"; continue; fi
   mkdir -p "$dst/scripts"
-  cp "$src/SKILL.md" "$src/profile.example.md" "$dst/"
+  cp "$src/SKILL.md" "$src/profile.example.md" "$src/ledger.md" "$dst/"
   cp "$src/scripts/digest.py" "$dst/scripts/"
-  [ -f "$dst/ledger.md" ] || cp "$src/ledger.md" "$dst/"
-  [ -f "$dst/profile.md" ] || cp "$src/profile.example.md" "$dst/profile.md"
   echo "installed for $a: $dst"
   done=1
 done
 [ "$done" = 1 ] || { echo "No supported agent found."; exit 1; }
-echo "Next: edit profile.md in the folder above, then type /nukang in your agent."
+mkdir -p "$data"
+[ -f "$data/profile.md" ] || cp "$src/profile.example.md" "$data/profile.md"
+[ -f "$data/ledger.md" ] || cp "$src/ledger.md" "$data/ledger.md"
+echo "your data (shared by all agents): $data"
+echo "Next: edit $data/profile.md, then type /nukang in your agent."
