@@ -8,14 +8,7 @@
 You keep working as usual. Nukang reads what you already did, notices what you keep repeating,
 and offers to build a small tool for it. It only does that after you say yes.
 
-```mermaid
-flowchart LR
-    A[Your sessions] --> B[Find habits]
-    B --> C{You approve?}
-    C -- yes --> D[Build bot]
-    C -- no --> E[Skip]
-    D --> F[Daily run]
-```
+<p align="center"><img src="assets/flow.svg" alt="Your sessions, find habits, you approve, build bot, daily run" width="760"></p>
 
 ## Why
 
