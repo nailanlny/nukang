@@ -64,7 +64,7 @@ Requirements: [Claude Code](https://docs.claude.com/en/docs/claude-code) and Pyt
 **macOS / Linux / Git Bash**
 
 ```sh
-git clone https://github.com/<your-username>/nukang.git
+git clone https://github.com/nailanlny/nukang.git
 cd nukang
 sh install.sh
 ```
@@ -72,7 +72,7 @@ sh install.sh
 **Windows PowerShell**
 
 ```powershell
-git clone https://github.com/<your-username>/nukang.git
+git clone https://github.com/nailanlny/nukang.git
 cd nukang
 .\install.ps1
 ```
