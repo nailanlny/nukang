@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/nukang.gif" alt="Nukang, a pixel-art craftsman hammering a little robot together" width="640"></p>
+<p align="center"><img src="assets/nukang-banner.gif" alt="Nukang, a pixel-art craftsman hammering a little robot together" width="520"></p>
 
 # Nukang
 
