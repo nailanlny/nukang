@@ -2,7 +2,9 @@
 
 # Nukang
 
-**A Claude Code skill that learns your work habits and builds bots for them.**
+**An agent skill that learns your work habits and builds bots for them.**
+
+Works with **Claude Code**, **Codex**, and **Antigravity**.
 
 *Nukang* comes from Indonesian slang for "doing the craftsman's work" (*tukang* = craftsman).
 You keep working as usual. Nukang reads what you already did, notices what you keep repeating,
@@ -12,11 +14,11 @@ and offers to build a small tool for it. It only does that after you say yes.
 
 ## Why
 
-After a few weeks with Claude Code you probably:
+After a few weeks with an AI coding agent you probably:
 
 - type the same correction again and again ("answer in Indonesian", "don't bump the version"),
 - run the same 5-step routine every morning,
-- ask Claude to "act like QA" or "act like a reviewer" in session after session.
+- ask the agent to "act like QA" or "act like a reviewer" in session after session.
 
 Each of those is a bot waiting to be written. Nukang finds them for you.
 
@@ -24,7 +26,7 @@ Each of those is a bot waiting to be written. Nukang finds them for you.
 
 | Command | Result |
 |---|---|
-| `/nukang` | Reads the last 14 days of sessions and proposes bots, each with evidence |
+| `/nukang` | Reads the last 14 days of sessions (from every agent you use) and proposes bots, each with evidence |
 | `/nukang build N-3` | Builds proposal N-3 (only after you approved it) |
 | `/nukang list` | Shows every bot proposed, built, or rejected |
 | `/nukang run` | Runs your daily checks in parallel and gives you **one** briefing |
@@ -34,9 +36,9 @@ Nukang picks the lightest bot that solves the problem:
 
 | Pattern | Bot |
 |---|---|
-| A small correction you repeat everywhere | One line in `~/.claude/CLAUDE.md` |
+| A small correction you repeat everywhere | One line in your instruction file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) |
 | A multi-step flow you trigger with one sentence | A new **skill** |
-| A specialist role or heavy job | A **subagent** |
+| A specialist role or heavy job | A **subagent** (Claude Code) or a skill |
 | Routine work at fixed times | A **scheduled run** |
 
 ## Example
@@ -48,7 +50,7 @@ Found 3 patterns in 41 sessions (25 Nov – 9 Dec):
 
 | Id  | Name           | Form       | Why                                              |
 |-----|----------------|------------|--------------------------------------------------|
-| N-1 | reply language | CLAUDE.md  | You asked for Indonesian replies in 9 sessions   |
+| N-1 | reply language | rule       | You asked for Indonesian replies in 9 sessions   |
 | N-2 | release        | skill      | Same test → merge → deploy → tag flow, 6 times   |
 | N-3 | qa-reviewer    | subagent   | "act like QA" in 5 sessions                      |
 
@@ -59,7 +61,7 @@ Which ones should I build?
 
 ## Install
 
-Requirements: [Claude Code](https://docs.claude.com/en/docs/claude-code) and Python 3.8+.
+Requirements: Python 3.8+ and at least one of Claude Code, Codex, or Antigravity.
 
 **macOS / Linux / Git Bash**
 
@@ -77,13 +79,32 @@ cd nukang
 .\install.ps1
 ```
 
-The installer copies the skill to `~/.claude/skills/nukang/`. Running it again updates
-the skill and keeps your `profile.md` and `ledger.md`.
+The installer finds the agents on your machine and copies the skill into each one.
+To install for one agent only: `sh install.sh codex` or `.\install.ps1 antigravity`.
+Running it again updates the skill and keeps your `profile.md` and `ledger.md`.
+
+| Agent | Installed to | Reads history from |
+|---|---|---|
+| Claude Code | `~/.claude/skills/nukang/` | `~/.claude/projects/` |
+| Codex | `~/.codex/skills/nukang/` | `~/.codex/sessions/` |
+| Antigravity | `~/.gemini/config/skills/nukang/` | `~/.gemini/antigravity/conversation_summaries.db` |
 
 Then:
 
-1. Open `~/.claude/skills/nukang/profile.md` and set your name, language, and daily checks.
-2. Start Claude Code and type `/nukang`.
+1. Open `profile.md` in that folder and set your name, language, and daily checks.
+2. Start your agent and type `/nukang`.
+
+### Compatibility
+
+| | Claude Code | Codex | Antigravity |
+|---|---|---|---|
+| Read history (`digest.py`) | ✅ tested on real sessions | ✅ tested on a sample session ([fixture](tests/fixtures/codex)) | ✅ tested on a real conversation |
+| Propose and build bots | ✅ | ✅ skills and `AGENTS.md` rules | ✅ skills and `GEMINI.md` rules |
+| Subagents | ✅ | – (built as skills) | – (built as skills) |
+| `/nukang run` in parallel | ✅ | runs one step at a time | runs one step at a time |
+
+Using another agent that loads `SKILL.md` files? Copy `skills/nukang/` into its skills
+folder. A pull request with a new history reader is very welcome.
 
 ## Configure
 
