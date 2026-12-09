@@ -4,3 +4,13 @@ skills/nukang/reports/
 skills/nukang/runs/
 digest.md
 __pycache__/
+
+# secrets, never commit
+.env
+.env.*
+*.pem
+*.key
+*token*
+*secret*
+.netrc
+.claude/settings.local.json

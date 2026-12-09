@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/nukang.gif" alt="Nukang, a pixel-art craftsman hammering a little robot together" width="420"></p>
+
 # Nukang
 
 **A Claude Code skill that learns your work habits and builds bots for them.**
