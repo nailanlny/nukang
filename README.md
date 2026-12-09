@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/nukang.gif" alt="Nukang, a pixel-art craftsman hammering a little robot together" width="420"></p>
+<p align="center"><img src="assets/nukang.gif" alt="Nukang, a pixel-art craftsman hammering a little robot together" width="640"></p>
 
 # Nukang
 
@@ -8,7 +8,14 @@
 You keep working as usual. Nukang reads what you already did, notices what you keep repeating,
 and offers to build a small tool for it. It only does that after you say yes.
 
-<p align="center"><img src="assets/loop.svg" alt="Read, find patterns, propose, build, run" width="760"></p>
+```mermaid
+flowchart LR
+    A[Your sessions] --> B[Find habits]
+    B --> C{You approve?}
+    C -- yes --> D[Build bot]
+    C -- no --> E[Skip]
+    D --> F[Daily run]
+```
 
 ## Why
 
