@@ -1,0 +1,6 @@
+# personal files, never commit
+skills/nukang/profile.md
+skills/nukang/reports/
+skills/nukang/runs/
+digest.md
+__pycache__/
